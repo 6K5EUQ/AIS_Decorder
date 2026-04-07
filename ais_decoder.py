@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-# Decodes AIS messages from raw FSK-demodulated bitstreams.
-# Accepts binary (0/1 string) or hex input.
-#
-# Pipeline:
-#   input -> NRZI decode -> HDLC frame extraction -> bit destuffing
-#         -> CRC check -> bit reorder -> AIS message parse
 
 import sys
 import argparse
@@ -76,8 +69,6 @@ def decode_bitstream(raw_bits: str, skip_nrzi: bool = False, force_decode: bool 
             try:
                 destuffed = destuff(frame_bits)
             except FrameError as e:
-                if force_decode:
-                    results.append(({"Error": f"Destuff failed: {e}"}, False))
                 continue
 
             data_bits, crc_valid = check_crc(destuffed)

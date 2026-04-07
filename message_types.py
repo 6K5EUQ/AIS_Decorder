@@ -1,6 +1,3 @@
-# AIS message type parsers. Based on ITU-R M.1371-5.
-# Supports types 1, 2, 3, 4, 5.
-
 import math
 from ais_payload import get_uint, get_int, get_string, get_bool
 
@@ -160,7 +157,6 @@ def parse_msg_123(bits: str) -> dict:
 
 
 def parse_msg_4(bits: str) -> dict:
-    # Base station report. 168 bits. Includes UTC time and position.
     msg_type = get_uint(bits,   0,  6)
     repeat   = get_uint(bits,   6,  2)
     mmsi     = get_uint(bits,   8, 30)
@@ -196,7 +192,6 @@ def parse_msg_4(bits: str) -> dict:
 
 
 def parse_msg_5(bits: str) -> dict:
-    # Static and voyage data. 424 bits, spans 2 TDMA slots.
     msg_type      = get_uint(bits,   0,  6)
     repeat        = get_uint(bits,   6,  2)
     mmsi          = get_uint(bits,   8, 30)
